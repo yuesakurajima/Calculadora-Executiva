@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Executiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f0e1; /* fundo bege neutro */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 50px;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      width: 260px;
+      text-align: center;
+    }
+
+    .calculator h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .display {
+      width: 90%;
+      height: 20px;
+      font-size: 16px;
+      text-align: right;
+      margin-bottom: 0 auto 15px auto;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #eee;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .buttons button {
+      height: 40px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #e0e0e0;
+      cursor: pointer;
+    }
+
+    .buttons button:hover {
+      background-color: #d0d0d0;
+    }
+
+    /* Botão 0 maior */
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    /* Botão C vermelho */
+    .btn-clear {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-clear:hover {
+      background-color: #d32f2f;
+    }
+
+    /* Botão = verde */
+    .btn-equal {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-equal:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Calculadora Executiva</h1>
+    <input type="text" class="display" id="display" disabled>
+
+    <div class="buttons">
+      <!-- Linha 1 -->
+      <button onclick="appendValue('/')">/</button>
+      <button onclick="appendValue('*')">*</button>
+      <button onclick="appendValue('-')">-</button>
+      <button onclick="appendValue(',')">,</button>
+
+      <!-- Linha 2 -->
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <!-- Linha 3 -->
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">-</button>
+
+      <!-- Linha 4 -->
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('.')">.</button>
+
+      <!-- Linha 5 -->
+      <button class="btn-zero" onclick="appendValue('0')">0</button>
+      <button class="btn-clear" onclick="clearDisplay()">C</button>
+      <button class="btn-equal" onclick="calculateResult()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function calculateResult() {
+      try {
+        // substitui "," por "." caso use vírgula
+        const expression = display.value.replace(',', '.');
+        display.value = eval(expression);
+      } catch {
+        display.value = 'Erro';
+      }
+    }
+  </script>
+</body>
+</html>
